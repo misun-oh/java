@@ -2,6 +2,9 @@ package com;
 
 import com.kh.Product;
 
+// 패키지(폴더구조)가 다른경우 클래스의 위치를 알려줘야함!!!
+
+
 // 클래스 선언부
 public class App {
 
