@@ -3,8 +3,6 @@ package com.kh.object1.practice;
 public class StaticSample {
   // 필드
   private static String value;
-  private static String iii;
-  private static String iiii;
 
   // 생성자
   public StaticSample(String value) {
@@ -30,7 +28,7 @@ public class StaticSample {
   public static void toUpper(){
     // value 값을 모두 대문자로 변경
     value.toLowerCase();// 모두 소문자로 변경
-    value.toUpperCase();// 모두 대문자로 변경
+    value = value.toUpperCase();// 모두 대문자로 변경
   }
 
   public static void setChar(int index, char c){
@@ -45,12 +43,14 @@ public class StaticSample {
   }
 
   public static int valueLength(){
-    return 0;
+
+    return value.length();
   }
 
   public static String valueConcat(String str){
     //return "";
-    return null;
+    // return value + str;
+    return value.concat(str);
   }
   
   public static void main(String[] args) {
