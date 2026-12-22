@@ -11,7 +11,8 @@ public class ScannerUtil {
   // getDouble 메서드에서 사용하기 위해서
   // 정적 멤버가 호출 하기 위해서는 정적 멤버 여야 함!!
   // 한글 깨짐을 방지하기 위해서 문카코드를 매개변수로 전달
-  private static Scanner s = new Scanner(System.in, StandardCharsets.UTF_8);
+  // private static Scanner s = new Scanner(System.in, StandardCharsets.UTF_8);
+  private static Scanner s = new Scanner(System.in, "MS949");
 
   // 메세지를 출력하고 사용자로 부터 실수를 입력 받아서 반환 하는 메서드
   public static double getDouble(String msg){
@@ -22,6 +23,8 @@ public class ScannerUtil {
       try {
         System.out.print(msg);
         d = s.nextDouble();
+        // 남아있는 공백을 제거
+        s.nextLine();
         break;
       } catch (Exception e) {
         System.out.println("숫자만 입력 가능 합니다.");

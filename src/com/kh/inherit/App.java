@@ -1,5 +1,7 @@
 package com.kh.inherit;
 
+import java.util.Arrays;
+
 import com.bmi.util.ScannerUtil;
 import com.kh.inherit.practice.Employee;
 
@@ -19,7 +21,7 @@ public class App {
 
     // 10명의 사원을 기록할 객체 배열을 선언
     // Employee가 들어가수 있는 방을 10개 만듬..
-    Employee[] empArr = new Employee[10];
+    Employee[] empArr = new Employee[5];
 
     // 2명 사원을 등록 -> 데이터 참고
     empArr[0] = emp;
@@ -38,21 +40,42 @@ public class App {
 
     int n=2;
     
-    // 사원정보를 입력 받아서 새로운 사원을 등록
-    // 이름, 나이, 키, 몸무게, 급여, 부서 를 입력 받고 사원을 생성하여 배열에 저장
-    String name = ScannerUtil.getString("이름 : ");
-    System.out.println(name);
-    int age = (int)ScannerUtil.getDouble("나이 : ");
-    double height = ScannerUtil.getDouble("키 : ");
-    double weight = ScannerUtil.getDouble("몸무계 : ");
-    int salary = (int)ScannerUtil.getDouble("급여 : ");
-    String dept = ScannerUtil.getString("부서 : ");
+    while (true) {
+      
+      // 사원정보를 입력 받아서 새로운 사원을 등록
+      // 이름, 나이, 키, 몸무게, 급여, 부서 를 입력 받고 사원을 생성하여 배열에 저장
+      String name = ScannerUtil.getString("이름 : ");
+      System.out.println(name);
+      int age = (int)ScannerUtil.getDouble("나이 : ");
+      double height = ScannerUtil.getDouble("키 : ");
+      double weight = ScannerUtil.getDouble("몸무계 : ");
+      int salary = (int)ScannerUtil.getDouble("급여 : ");
+      String dept = ScannerUtil.getString("부서 : ");
+  
+      Employee newEmp = new Employee(name, age, height, weight, salary, dept);
+      empArr[n] = newEmp;
 
-    Employee newEmp = new Employee(name, age, height, weight, salary, dept);
-    empArr[n] = newEmp;
+      // 배열의 값을 출력해보기
+      System.out.println( Arrays.toString(empArr) );
 
-    String res = ScannerUtil.getString("계속하시겠습니까?(y/n)");
-    System.out.println(res);
-    // 계속 하시겠습니까?
+      n++; // 방번호 증가
+
+      // 방이 꽉차면 종료
+      if(empArr.length <= n){
+        System.out.println("사원을 등록할 공간이 부족합니다.이");
+        System.exit(0);
+      }
+      
+      // 계속 하시겠습니까?
+      String res = ScannerUtil.getString("계속하시겠습니까?(y/n)");
+  
+      // y이면 계속 입력 받기 아니면 종료
+      if(!"y".equalsIgnoreCase(res)){
+        System.out.println(res + "를 입력 하셨습니다.\n 시스템을 종료 합니다.");
+        System.exit(0);
+      }
+  
+    }
+
   }
 }
