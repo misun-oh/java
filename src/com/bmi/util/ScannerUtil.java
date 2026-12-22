@@ -1,5 +1,6 @@
 package com.bmi.util;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 
 /*
@@ -9,7 +10,8 @@ import java.util.Scanner;
 public class ScannerUtil {
   // getDouble 메서드에서 사용하기 위해서
   // 정적 멤버가 호출 하기 위해서는 정적 멤버 여야 함!!
-  private static Scanner s = new Scanner(System.in);
+  // 한글 깨짐을 방지하기 위해서 문카코드를 매개변수로 전달
+  private static Scanner s = new Scanner(System.in, StandardCharsets.UTF_8);
 
   // 메세지를 출력하고 사용자로 부터 실수를 입력 받아서 반환 하는 메서드
   public static double getDouble(String msg){
@@ -18,7 +20,7 @@ public class ScannerUtil {
     // 사용자의 입력을 대기하다가 값을 입력 받으면 double로 형변환후 반환
     while (true) {
       try {
-        System.out.print(msg + " : ");
+        System.out.print(msg);
         d = s.nextDouble();
         break;
       } catch (Exception e) {
@@ -39,4 +41,15 @@ public class ScannerUtil {
 
     System.out.println("키 : %s".formatted(height));
   }
+
+
+  // 문자열을 받아서 반환하는 메서드 만들기
+  // 코드를 자동으로 만드는 경우, 매개변수 이름이 타입으로 들어감... String string
+  public static String getString(String msg) {
+    System.out.print(msg);
+    return s.nextLine();
+  }
+
+
+  
 }

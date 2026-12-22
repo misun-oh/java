@@ -1,7 +1,5 @@
 package com.kh.inherit.practice;
 
-import java.io.StreamCorruptedException;
-
 import com.bmi.util.ScannerUtil;
 
 public class Student extends Person{
@@ -45,6 +43,15 @@ public class Student extends Person{
     }
 
     // 학생을 추가 하시겠습니까? y -> 학생의 정보를 입력 받기
-    // String res = ScannerUtil.getString("학생을 추가 하시겠습니까?");
+    // 메서드를 정의할때 클래스에 직접 정의할수도 있지만 다른파일에서도 vscode로 정의할 수있다
+    
+    // 접근제한자 public 
+    // 클래스이름으로 직접 접근 - 생성하지 않고 사용 - static키워드가 붙은 메서드
+    // 메서드명 getString
+    // 매개변수타입 String
+    // 반환타입 String
+    String res = ScannerUtil.getString("학생을 추가 하시겠습니까?");
+    
+    
   }
 }
