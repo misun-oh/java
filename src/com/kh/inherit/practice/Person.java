@@ -1,5 +1,10 @@
 package com.kh.inherit.practice;
 
+
+
+import com.kh.interface1.Printable;
+import com.kh.interface1.Saveable;
+
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -16,8 +21,10 @@ import lombok.NoArgsConstructor;
 //@ToString
 @NoArgsConstructor // 기본생성자
 @AllArgsConstructor // 매개변수 있는 생성자
-
-public class Person {
+// interface : 설계의 약속 - 추상메서드
+// implements : interface에 구현체
+// 만약 상속 이 있다면
+public class Person implements Printable, Saveable{
 
   protected String name;
   private int age;
@@ -33,6 +40,18 @@ public class Person {
 
   public String information(){
     return "%s \t %d \t %.2f \t %.2f".formatted(name, age, height, weight);  }
+
+  @Override
+  public void printInfo() {
+    System.out.println(toString());
+  }
+
+  @Override
+  public void save() {
+    System.out.println(getName() + "님의 정보를 저장합니다.");
+  }
+
+ 
 
     
 }
