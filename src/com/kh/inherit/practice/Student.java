@@ -2,6 +2,9 @@ package com.kh.inherit.practice;
 
 import com.bmi.util.ScannerUtil;
 
+import lombok.ToString;
+
+@ToString(callSuper = true)
 public class Student extends Person{
   
   public Student() {}
